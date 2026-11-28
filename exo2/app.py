@@ -1,13 +1,12 @@
+# Import du json (slide 33)
+import json 
 
-
-import json  # Import d'un module existant (slides 45 à 49) : json sert à afficher du JSON (slide 33)
-
-
-C = [  # Liste (slide 26) de dictionnaires (slide 32), affectée à la variable C (slide 23)
+# Initialisation de la liste des étudiants (slides 24, 26, 29)
+C = [ 
     {"nom": "compte1", "solde": 3000},  
     {"nom": "compte2", "solde": 500}, 
     {"nom": "compte3", "solde": 1000},  
-]  # Fin de la liste (slide 26)
+]  
 
 
 # 3. Fonction deposer : ajoute de l'argent à un compte
@@ -22,7 +21,7 @@ def deposer(c: dict, somme: float):  # Fonction avec paramètres typés (slides 
 def retirer(c: dict, somme: float):  # Fonction avec paramètres typés (slides 40 et 41)
     if not isinstance(somme, (int, float)) or somme <= 0: 
         return {"erreur": "montant invalide"}  
-    if somme > c["solde"]:  # Condition (slide 35) 
+    if somme > c["solde"]:  # Condition if (slide 35) 
         return {"erreur": "solde insuffisant"} 
     c["solde"] = c["solde"] - somme  
     return {"compte": c["nom"], "solde": c["solde"]}  #
@@ -30,7 +29,7 @@ def retirer(c: dict, somme: float):  # Fonction avec paramètres typés (slides 
 
 # 4. Fonction afficher : solde total de tous les comptes
 def afficher(c: list):  # Fonction avec un paramètre de type list (slides 40 et 41)
-    total = 0  # Variable locale qui va cumuler les soldes (slides 24 et 43)
+    total = 0  # Variable cumuler les soldes (slides 24 et 43)
     for compte in c:  # Boucle for : (slide 38)
         total += compte["solde"]  #
     return {"total": total} 
@@ -49,7 +48,7 @@ def trier(c: list):
 
 # Point d'entrée du programme (slide 55)
 if __name__ == "__main__":  # Ce bloc ne s'exécute que si on lance directement le fichier (slide 55)
-    print(json.dumps(deposer(C[0], 500)))  # On dépose 500 sur compte1 ; json.dumps transforme en texte JSON (slide 33)
+    print(json.dumps(deposer(C[0], 500)))  # json.dumps transforme en texte JSON (slide 33)
     print(json.dumps(retirer(C[1], 200)))  
     print(json.dumps(retirer(C[1], 99999)))  
     print(json.dumps(deposer(C[2], -50)))  
